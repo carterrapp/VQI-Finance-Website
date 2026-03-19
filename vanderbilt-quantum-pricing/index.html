@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Option Pricing | VQI Finance</title>
+    <meta name="description"
+        content="Quantum amplitude estimation model for option pricing by Vanderbilt Quantum Initiative.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-mark"></span>
+            <div class="logo-text">
+                <h1>Vanderbilt Quantum Initiative</h1>
+                <span class="subtitle">Finance Team</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="overview.html">Overview</a>
+            <a href="index.html" class="active">Pricing Model</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="badge">Powered by QisKit</div>
+                <h2 class="title">Quantum Amplitude <br>Estimation Model</h2>
+                <p class="description">
+                    Leverage quantum computing to evaluate option pricing with unprecedented precision. Enter the
+                    underlying asset details below to simulate our quantum amplitude estimation model.
+                </p>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                        <span>Real-time execution</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                        </svg>
+                        <span>Financial modeling precision</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 16v-4" />
+                            <path d="M12 8h.01" />
+                        </svg>
+                        <span>High-accuracy simulation engine</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interface-panel glass-panel">
+                <div class="panel-header">
+                    <h3>Configure Option</h3>
+                    <div class="status-indicator">
+                        <span class="dot"></span>
+                        <span class="status-text">QPU Idle</span>
+                    </div>
+                </div>
+
+                <form id="pricing-form" class="parameter-form">
+                    <div class="form-group">
+                        <label for="ticker">Underlying Ticker</label>
+                        <input type="text" id="ticker" name="ticker" placeholder="e.g., AAPL" required
+                            autocomplete="off">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="optionPrice">Current Option Price ($)</label>
+                            <input type="number" id="optionPrice" name="optionPrice" placeholder="0.00" step="0.01"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="strikePrice">Strike Price ($)</label>
+                            <input type="number" id="strikePrice" name="strikePrice" placeholder="0.00" step="0.01"
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expirationDate">Expiration Date</label>
+                            <input type="date" id="expirationDate" name="expirationDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="optionType">Option Type</label>
+                            <select id="optionType" name="optionType">
+                                <option value="call">Call Option</option>
+                                <option value="put">Put Option</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submit-btn" aria-label="Run Quantum Simulation">
+                        <span class="btn-text">Execute Quantum Simulation</span>
+                        <div class="btn-loader"></div>
+                    </button>
+                </form>
+
+                <div class="results-container" id="results-container" style="display: none;">
+                    <div class="divider"></div>
+                    <div class="results-header">
+                        <h4>Simulation Results</h4>
+                        <span class="confidence-badge">99.8% Confidence</span>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-label">Estimated Theo Value</span>
+                            <span class="metric-value highlight" id="result-price">---</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Qubits Utilized</span>
+                            <span class="metric-value" id="result-qubits">---</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Circuit Depth</span>
+                            <span class="metric-value" id="result-depth">---</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Execution Time</span>
+                            <span class="metric-value" id="result-time">---</span>
+                        </div>
+                    </div>
+
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <span class="mac-btn close"></span>
+                            <span class="mac-btn minimize"></span>
+                            <span class="mac-btn expand"></span>
+                            <span class="terminal-title">qiskit_runtime.log</span>
+                        </div>
+                        <div class="terminal-content" id="terminal-content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
